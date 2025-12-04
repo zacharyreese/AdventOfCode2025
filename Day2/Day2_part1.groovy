@@ -10,9 +10,19 @@ def invalidTotal = 0
 
 inputs.each (input -> {
     def rangeParts = input.split('-')
-    def rangeStart = rangeParts[0].toInteger()
-    def rangeEnd = rangeParts[1].toInteger()
+    def rangeStart = rangeParts[0].toLong()
+    def rangeEnd = rangeParts[1].toLong()
     def range = rangeStart..rangeEnd
     def rangeList = range.toList()
-    println rangeList
+    rangeList.each { fullNum ->
+        def numString = fullNum.toString()
+        def mid = numString.size().intdiv(2)
+        def left = numString.substring(0, mid)
+        def right = numString.substring(mid)
+        if(left == right) {
+            invalidTotal += fullNum
+        }
+    }
 })
+
+println(invalidTotal)
